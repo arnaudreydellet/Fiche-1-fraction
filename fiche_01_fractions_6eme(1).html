@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Académie des Maths — Fractions · 6ème</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F7F6F2; --surface:#FFFFFF; --surface2:#F0EFE9; --border:#E2E0D8;
+  --text:#1A1917; --text2:#6B6960; --text3:#A8A69E;
+  --green:#1A7A5E; --green-l:#E3F4EE; --green-m:#A8DCC8;
+  --amber:#B8610A; --amber-l:#FEF3E2;
+  --blue:#1A4FA0; --blue-l:#EBF0FA;
+  --red:#B52A2A; --red-l:#FDEAEA;
+  --r:10px; --rl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65;overflow-x:hidden;}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{background:var(--text);color:#fff;padding:2rem 1.5rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;}
+.sb-logo{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.3rem;}
+.sb-title{font-size:15px;font-weight:600;line-height:1.3;margin-bottom:.25rem;}
+.sb-level{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:1.75rem;}
+.sb-nav{display:flex;flex-direction:column;gap:3px;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:var(--r);cursor:pointer;transition:background .2s;}
+.nav-item:hover{background:rgba(255,255,255,.06);}
+.nav-item.active{background:rgba(255,255,255,.11);}
+.nav-circle{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:rgba(255,255,255,.5);flex-shrink:0;transition:all .3s;}
+.nav-item.active .nav-circle{border-color:var(--green-m);background:rgba(168,220,200,.15);color:var(--green-m);}
+.nav-item.done .nav-circle{background:var(--green);border-color:var(--green);color:#fff;}
+.nav-label{font-size:12px;color:rgba(255,255,255,.5);}
+.nav-item.active .nav-label{color:#fff;font-weight:500;}
+.nav-sub{font-size:10px;color:rgba(255,255,255,.28);}
+.nav-conn{width:1.5px;height:16px;background:rgba(255,255,255,.08);margin-left:23px;}
+.sb-footer{margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.08);}
+.xp-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.38);margin-bottom:5px;}
+.xp-track{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;}
+.xp-fill{height:100%;background:var(--green-m);border-radius:2px;width:0%;transition:width .8s cubic-bezier(.4,0,.2,1);}
+.atts{display:flex;align-items:center;gap:6px;margin-top:9px;}
+.a-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .4s;}
+.a-dot.used{background:#E24B4A;}
+.a-lbl{font-size:10px;color:rgba(255,255,255,.3);margin-left:2px;}
+
+/* MAIN */
+.main{padding:2.5rem 3.5rem;max-width:800px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.25rem;}
+.breadcrumb{font-size:12px;color:var(--text3);}
+.breadcrumb span{color:var(--text2);}
+
+/* SECTIONS */
+.section{display:none;}
+.section.entering{display:block;animation:secIn .4s cubic-bezier(.4,0,.2,1) forwards;}
+.section.leaving{display:block;animation:secOut .28s cubic-bezier(.4,0,.2,1) forwards;}
+.section.visible{display:block;}
+@keyframes secIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes secOut{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-10px);}}
+
+/* TAGS */
+.sec-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:.7rem;}
+.tag-a{background:var(--blue-l);color:var(--blue);}
+.tag-c{background:var(--green-l);color:var(--green);}
+.tag-e{background:var(--amber-l);color:var(--amber);}
+.tag-q{background:var(--red-l);color:var(--red);}
+.sec-h1{font-size:25px;font-weight:600;line-height:1.2;margin-bottom:.4rem;}
+.sec-sub{font-size:14px;color:var(--text2);margin-bottom:1.6rem;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.4rem;margin-bottom:1rem;}
+
+/* ACCROCHE */
+.choco-wrap{margin:1.25rem 0;}
+.choco-label{font-size:12px;color:var(--text3);margin-bottom:8px;}
+.choco-bar{display:flex;gap:4px;margin-bottom:.75rem;}
+.choco-cell{width:44px;height:44px;border-radius:6px;background:var(--surface2);border:1.5px solid var(--border);transition:all .3s;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text3);}
+.choco-cell.eaten{background:#7B4F2E;border-color:#5C3A20;}
+.choco-annotation{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:.5rem;}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:'JetBrains Mono',monospace;font-weight:500;line-height:1.1;}
+.frac-bar{width:100%;height:2px;background:currentColor;margin:3px 0;}
+.frac.lg{font-size:26px;}
+.frac.md{font-size:19px;}
+.frac.sm{font-size:15px;}
+.arrow-label{font-size:13px;color:var(--text2);}
+
+.err-box{display:inline-flex;align-items:center;gap:8px;background:var(--red-l);border:1px solid #f0b3b3;border-radius:var(--r);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--red);font-weight:500;margin:1rem 0;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:transform .15s,box-shadow .15s,background .15s;}
+.btn:active{transform:scale(.97);}
+.btn-dark{background:var(--text);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.22);}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(26,122,94,.3);}
+.btn-green:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(26,122,94,.38);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--surface2);}
+.btn-sm{padding:7px 15px;font-size:13px;}
+
+/* COURS */
+.cours-pips{display:flex;gap:5px;margin-bottom:1.4rem;}
+.pip{height:3px;flex:1;background:var(--border);border-radius:2px;transition:background .4s;}
+.pip.done{background:var(--green);opacity:.4;}
+.pip.active{background:var(--green);}
+.slide{display:none;}
+.slide.entering{display:block;animation:slIn .38s cubic-bezier(.4,0,.2,1);}
+.slide.visible{display:block;}
+.slide.leaving{display:block;animation:slOut .22s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes slIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slOut{from{opacity:1;transform:translateX(0);}to{opacity:0;transform:translateX(-12px);}}
+.slide h2{font-size:17px;font-weight:600;margin-bottom:.85rem;}
+.slide p{color:var(--text2);margin-bottom:.7rem;font-size:14px;}
+.slide strong{color:var(--text);font-weight:600;}
+
+/* vocab */
+.vocab-row{display:flex;gap:10px;margin:1rem 0;flex-wrap:wrap;}
+.vocab-card{background:var(--surface2);border-radius:var(--r);padding:.75rem 1rem;flex:1;min-width:120px;}
+.vocab-card .vc-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.vocab-card .vc-val{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:500;color:var(--text);}
+.vocab-card .vc-def{font-size:12px;color:var(--text2);margin-top:3px;}
+
+/* barre interactive */
+.bar-interactive{margin:1.1rem 0;}
+.bar-interactive-label{font-size:12px;color:var(--text3);margin-bottom:6px;}
+.bar-cells{display:flex;gap:4px;margin-bottom:8px;}
+.bar-cell{width:40px;height:40px;border-radius:6px;background:var(--surface2);border:1.5px solid var(--border);transition:all .3s;cursor:default;}
+.bar-cell.colored{background:var(--green);border-color:var(--green);}
+.bar-cell.clickable{cursor:pointer;}
+.bar-cell.clickable:hover{background:var(--green-m);border-color:var(--green-m);}
+.bar-cell.selected{background:var(--green);border-color:var(--green);}
+
+/* quotient */
+.quotient-demo{background:var(--surface2);border-radius:var(--r);padding:1rem 1.25rem;margin:1rem 0;}
+.quotient-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:.6rem;}
+.quotient-row:last-child{margin-bottom:0;}
+.eq-sign{font-size:18px;color:var(--text2);font-family:'JetBrains Mono',monospace;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;color:var(--text);}
+.chip{display:inline-block;background:var(--green-l);border:1px solid var(--green-m);border-radius:5px;padding:3px 10px;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:var(--green);animation:popIn .25s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* reveal */
+.reveal-steps{margin:1.1rem 0;}
+.rev-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.rev-row:last-child{border-bottom:none;}
+.rev-lbl{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;min-width:55px;}
+.rev-math{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text2);}
+.rev-btn{padding:4px 11px;background:var(--blue-l);border:1px solid #c5d5f0;border-radius:6px;font-size:12px;color:var(--blue);cursor:pointer;font-family:'Sora',sans-serif;font-weight:500;transition:all .15s;white-space:nowrap;}
+.rev-btn:hover{background:#dce8f5;transform:scale(1.03);}
+.rev-ans{display:none;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--green);background:var(--green-l);border:1px solid var(--green-m);padding:4px 11px;border-radius:6px;animation:popIn .25s cubic-bezier(.34,1.56,.64,1);}
+
+/* rule box */
+.rule-box{background:#F0FAF5;border:1px solid var(--green-m);border-radius:var(--r);padding:1.1rem 1.35rem;margin:1rem 0;}
+.rule-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.7rem;}
+.rule-list{display:flex;flex-direction:column;gap:8px;}
+.rule-item{display:flex;gap:11px;align-items:flex-start;}
+.rule-num{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;margin-top:1px;}
+.rule-txt{font-size:13px;color:var(--text);line-height:1.55;}
+
+.warn-box{background:var(--red-l);border:1px solid #f0b3b3;border-radius:var(--r);padding:.9rem 1.2rem;margin:.75rem 0;}
+.warn-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.warn-body{font-size:13px;color:#7a1e1e;line-height:1.5;}
+
+.formula-box{text-align:center;font-family:'JetBrains Mono',monospace;font-size:19px;padding:.9rem;background:var(--surface2);border-radius:var(--r);margin:.9rem 0;font-weight:500;}
+
+.cours-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);}
+.cours-count{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;}
+
+/* EXERCICES */
+.exo-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.4rem;margin-bottom:1rem;transition:opacity .35s,border-color .35s;}
+.exo-card.locked{opacity:.3;pointer-events:none;}
+.exo-card.unlocking{animation:unlock .5s cubic-bezier(.4,0,.2,1);}
+@keyframes unlock{0%{opacity:.3;transform:scale(.98);}60%{opacity:1;transform:scale(1.01);}100%{opacity:1;transform:scale(1);}}
+.exo-card.done{border-color:var(--green-m);}
+.exo-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem;}
+.exo-num{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.badge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;transition:all .3s;}
+.bg{background:var(--blue-l);color:var(--blue);}
+.bs{background:var(--amber-l);color:var(--amber);}
+.ba{background:var(--red-l);color:var(--red);}
+.bd{background:var(--green-l);color:var(--green);}
+.exo-q{font-size:16px;font-weight:500;margin-bottom:.35rem;}
+.exo-hint{font-size:13px;color:var(--text3);margin-bottom:1.1rem;}
+
+/* bar clickable exercise */
+.bar-ex{display:flex;gap:4px;margin:1rem 0;}
+.bar-ex-cell{width:38px;height:38px;border-radius:6px;background:var(--surface2);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;}
+.bar-ex-cell:hover{background:var(--green-m);border-color:var(--green-m);}
+.bar-ex-cell.sel{background:var(--green);border-color:var(--green);}
+
+.ans-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.7rem;}
+.ans-lbl{font-size:14px;color:var(--text2);}
+.num-input{width:54px;height:40px;text-align:center;font-size:17px;font-weight:500;font-family:'JetBrains Mono',monospace;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surface2);color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;}
+.num-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,122,94,.1);}
+.frac-sep{font-size:20px;color:var(--text2);font-family:'JetBrains Mono',monospace;}
+.check-btn{padding:8px 18px;background:var(--text);color:#fff;border:none;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;}
+.check-btn:hover{background:#333;transform:translateY(-1px);}
+.check-btn:active{transform:scale(.97);}
+
+.feedback{display:none;padding:11px 15px;border-radius:var(--r);font-size:13px;line-height:1.55;margin-top:.7rem;border-left:3px solid transparent;}
+.feedback.ok{display:block;background:var(--green-l);border-left-color:var(--green);color:#0f4a38;animation:fbIn .32s cubic-bezier(.4,0,.2,1);}
+.feedback.err{display:block;background:var(--red-l);border-left-color:var(--red);color:#7a1e1e;animation:fbIn .32s cubic-bezier(.4,0,.2,1),shake .38s ease;}
+@keyframes fbIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+
+/* multi-ans rows */
+.multi-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0;}
+.mini-exo{background:var(--surface2);border-radius:var(--r);padding:.85rem 1rem;}
+.mini-label{font-size:12px;color:var(--text2);margin-bottom:.5rem;}
+.mini-q{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;margin-bottom:.6rem;}
+
+/* QUIZ */
+.quiz-meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;flex-wrap:wrap;gap:10px;}
+.quiz-target{display:flex;align-items:center;gap:6px;background:var(--green-l);border:1px solid var(--green-m);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--green);font-weight:500;}
+.quiz-q{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.4rem;margin-bottom:1rem;animation:secIn .38s cubic-bezier(.4,0,.2,1) both;}
+.quiz-qn{font-size:10px;color:var(--text3);margin-bottom:7px;font-weight:600;letter-spacing:.05em;}
+.quiz-stmt{font-size:18px;font-weight:500;margin-bottom:1.1rem;line-height:1.4;}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.choice{padding:11px 15px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surface2);font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--text);cursor:pointer;text-align:center;transition:all .18s;font-weight:500;}
+.choice:hover{border-color:var(--text2);background:var(--surface);transform:translateY(-1px);}
+.choice:active{transform:scale(.97);}
+.choice.correct{background:var(--green-l);border-color:var(--green);color:#0f4a38;animation:cPop .3s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cPop{from{transform:scale(.93);}to{transform:scale(1);}}
+.choice.wrong{background:var(--red-l);border-color:var(--red);color:#7a1e1e;animation:cShake .3s ease;}
+@keyframes cShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.choice.disabled{pointer-events:none;opacity:.55;}
+.choice.correct.disabled,.choice.wrong.disabled{opacity:1;}
+.q-fb{display:none;margin-top:9px;font-size:12px;padding:7px 11px;border-radius:6px;animation:fbIn .28s ease;}
+.q-fb.ok{display:block;color:#0f4a38;background:var(--green-l);}
+.q-fb.err{display:block;color:#7a1e1e;background:var(--red-l);}
+.quiz-submit{text-align:right;margin-top:1rem;}
+
+/* RESULT */
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:2.5rem 1.75rem;text-align:center;animation:secIn .5s cubic-bezier(.4,0,.2,1);}
+.score-ring{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;font-family:'JetBrains Mono',monospace;margin:0 auto 1.35rem;border:3px solid;animation:ringPop .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes ringPop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.ring-ok{border-color:var(--green);background:var(--green-l);color:var(--green);}
+.ring-fail{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.res-title{font-size:21px;font-weight:600;margin-bottom:.4rem;}
+.res-sub{font-size:14px;color:var(--text2);margin-bottom:1.35rem;line-height:1.6;}
+.res-badge{display:inline-block;padding:7px 18px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:1.35rem;}
+.rb-ok{background:var(--green-l);color:var(--green);}
+.rb-fail{background:var(--red-l);color:var(--red);}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:.75rem;}
+
+/* stagger */
+.stagger>*{opacity:0;animation:fadeUp .38s ease forwards;}
+.stagger>*:nth-child(1){animation-delay:.04s;}
+.stagger>*:nth-child(2){animation-delay:.10s;}
+.stagger>*:nth-child(3){animation-delay:.16s;}
+.stagger>*:nth-child(4){animation-delay:.22s;}
+.stagger>*:nth-child(5){animation-delay:.28s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
+
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">Académie des Maths</div>
+  <div class="sb-title">Fractions</div>
+  <div class="sb-level">Niveau 6ème · Fiche 1/21</div>
+  <nav class="sb-nav">
+    <div class="nav-item active" id="nav-0" onclick="tryNav(0)">
+      <div class="nav-circle" id="nc-0">1</div>
+      <div><div class="nav-label">Mise en situation</div><div class="nav-sub">Comprendre à quoi ça sert</div></div>
+    </div>
+    <div class="nav-conn"></div>
+    <div class="nav-item" id="nav-1" onclick="tryNav(1)">
+      <div class="nav-circle" id="nc-1">2</div>
+      <div><div class="nav-label">Cours interactif</div><div class="nav-sub">4 notions clés</div></div>
+    </div>
+    <div class="nav-conn"></div>
+    <div class="nav-item" id="nav-2" onclick="tryNav(2)">
+      <div class="nav-circle" id="nc-2">3</div>
+      <div><div class="nav-label">Exercices guidés</div><div class="nav-sub">3 niveaux progressifs</div></div>
+    </div>
+    <div class="nav-conn"></div>
+    <div class="nav-item" id="nav-3" onclick="tryNav(3)">
+      <div class="nav-circle" id="nc-3">4</div>
+      <div><div class="nav-label">Quiz de validation</div><div class="nav-sub">5 questions · 80% requis</div></div>
+    </div>
+  </nav>
+  <div class="sb-footer">
+    <div class="xp-label"><span>Progression</span><span id="xp-pct">0 %</span></div>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+    <div class="atts">
+      <div class="a-dot" id="ad-0"></div>
+      <div class="a-dot" id="ad-1"></div>
+      <div class="a-dot" id="ad-2"></div>
+      <span class="a-lbl">tentatives quiz</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="breadcrumb">Mathématiques &rsaquo; Thème 1 &rsaquo; <span>Fractions · 6ème</span></div>
+  </div>
+
+  <!-- ══ SEC 0 — ACCROCHE ══ -->
+  <div class="section visible" id="sec-0">
+    <div class="stagger">
+      <div><div class="sec-tag tag-a">Mise en situation</div></div>
+      <div>
+        <h1 class="sec-h1">Les fractions</h1>
+        <p class="sec-sub">Avant de commencer, voilà pourquoi les fractions sont partout dans la vie réelle.</p>
+      </div>
+      <div class="card">
+        <p style="font-size:14px;color:var(--text2);margin-bottom:.5rem;">Tu partages une tablette de chocolat de <strong>8 carreaux</strong>. Tu en manges <strong>3</strong>.</p>
+        <div class="choco-wrap">
+          <div class="choco-label">La tablette :</div>
+          <div class="choco-bar" id="choco-bar">
+            <div class="choco-cell eaten"></div>
+            <div class="choco-cell eaten"></div>
+            <div class="choco-cell eaten"></div>
+            <div class="choco-cell"></div>
+            <div class="choco-cell"></div>
+            <div class="choco-cell"></div>
+            <div class="choco-cell"></div>
+            <div class="choco-cell"></div>
+          </div>
+          <div class="choco-annotation">
+            <div class="frac lg" style="color:var(--green);"><span>3</span><div class="frac-bar"></div><span>8</span></div>
+            <div>
+              <div style="font-size:13px;color:var(--text2);"><span style="color:var(--green);font-weight:600;">3</span> carreaux mangés → <strong>numérateur</strong> (en haut)</div>
+              <div style="font-size:13px;color:var(--text2);margin-top:3px;"><span style="color:var(--text);font-weight:600;">8</span> carreaux au total → <strong>dénominateur</strong> (en bas)</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);">On dit que tu as mangé <strong>trois huitièmes</strong> de la tablette. Le trait entre les deux nombres s'appelle le <strong>trait de fraction</strong>, et il se lit "sur" : 3 sur 8.</p>
+        <div style="height:1px;background:var(--border);margin:1.1rem 0;"></div>
+        <p style="font-size:13px;color:var(--text3);">Les fractions permettent d'exprimer des parts d'un tout, des mesures exactes, et des quotients. C'est ce qu'on va apprendre à maîtriser dans cette fiche.</p>
+      </div>
+      <div><button class="btn btn-green" onclick="goTo(1)">Commencer le cours &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- ══ SEC 1 — COURS ══ -->
+  <div class="section" id="sec-1">
+    <div class="sec-tag tag-c">Cours interactif</div>
+    <h1 class="sec-h1">Les fractions pas à pas</h1>
+    <p class="sec-sub">Avance carte par carte. Clique pour révéler chaque étape du raisonnement.</p>
+    <div class="card">
+      <div class="cours-pips">
+        <div class="pip active" id="pip-0"></div>
+        <div class="pip" id="pip-1"></div>
+        <div class="pip" id="pip-2"></div>
+        <div class="pip" id="pip-3"></div>
+      </div>
+
+      <!-- SLIDE 0 — Lire et écrire -->
+      <div class="slide visible" id="sl-0">
+        <h2>1 — Lire et écrire une fraction</h2>
+        <p>Une fraction <strong>a/b</strong> représente <strong>a parts</strong> d'un tout découpé en <strong>b parts égales</strong>.</p>
+        <div class="vocab-row">
+          <div class="vocab-card">
+            <div class="vc-label">Numérateur</div>
+            <div class="vc-val" style="color:var(--green);">a</div>
+            <div class="vc-def">Nombre de parts prises — en haut du trait</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vc-label">Trait de fraction</div>
+            <div class="vc-val">—</div>
+            <div class="vc-def">Se lit "sur". Signifie aussi une division.</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vc-label">Dénominateur</div>
+            <div class="vc-val">b</div>
+            <div class="vc-def">Nombre total de parts égales — en bas du trait</div>
+          </div>
+        </div>
+        <p>Exemple : une barre divisée en <strong>5 parts égales</strong>, dont <strong>2 sont coloriées</strong>.</p>
+        <div class="bar-interactive">
+          <div class="bar-interactive-label">Clique sur les barres pour comprendre :</div>
+          <div class="bar-cells" id="demo-bar">
+            <div class="bar-cell colored"></div>
+            <div class="bar-cell colored"></div>
+            <div class="bar-cell"></div>
+            <div class="bar-cell"></div>
+            <div class="bar-cell"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="frac md" style="color:var(--green);"><span>2</span><div class="frac-bar"></div><span>5</span></div>
+            <div style="font-size:13px;color:var(--text2);">= deux cinquièmes · On lit : "deux sur cinq"</div>
+          </div>
+        </div>
+        <div class="warn-box">
+          <div class="warn-title">Erreur fréquente</div>
+          <div class="warn-body">Confondre numérateur et dénominateur. Souviens-toi : le dénominateur est <strong>en bas</strong> et dit en combien de parts on a tout découpé. Le numérateur est <strong>en haut</strong> et dit combien on en prend.</div>
+        </div>
+      </div>
+
+      <!-- SLIDE 1 — Fraction = quotient -->
+      <div class="slide" id="sl-1">
+        <h2>2 — Une fraction, c'est aussi une division</h2>
+        <p>Le trait de fraction signifie <strong>"divisé par"</strong>. Écrire <strong>a/b</strong>, c'est exactement la même chose qu'écrire <strong>a ÷ b</strong>.</p>
+        <div class="quotient-demo">
+          <div class="quotient-row">
+            <div class="frac md"><span>2</span><div class="frac-bar"></div><span>7</span></div>
+            <span class="eq-sign">=</span>
+            <span class="mono">2 ÷ 7</span>
+          </div>
+          <div class="quotient-row">
+            <div class="frac md"><span>23</span><div class="frac-bar"></div><span>7</span></div>
+            <span class="eq-sign">=</span>
+            <span class="mono">23 ÷ 7</span>
+            <span style="font-size:13px;color:var(--text2);">(réponse exacte, pas besoin d'approcher)</span>
+          </div>
+        </div>
+        <p>Et surtout, une propriété fondamentale :</p>
+        <div class="formula-box"><span style="color:var(--green);">a/b</span> × b = a</div>
+        <div class="reveal-steps">
+          <div class="rev-row">
+            <span class="rev-lbl">Exemple 1</span>
+            <span class="rev-math">2/7 × 7 = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'rq1')">Révéler →</button>
+            <span class="rev-ans" id="rq1">2 &nbsp;— si tu coupes 2 en 7 parts et reprends tout, tu retrouves 2</span>
+          </div>
+          <div class="rev-row">
+            <span class="rev-lbl">Exemple 2</span>
+            <span class="rev-math">31/51 × 51 = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'rq2')">Révéler →</button>
+            <span class="rev-ans" id="rq2">31 &nbsp;— même logique, quel que soit le dénominateur</span>
+          </div>
+          <div class="rev-row">
+            <span class="rev-lbl">Application</span>
+            <span class="rev-math">Un rectangle de longueur 7 cm et d'aire 23 cm². Quelle est sa largeur ?</span>
+            <button class="rev-btn" onclick="reveal(this,'rq3')">Révéler →</button>
+            <span class="rev-ans" id="rq3">23/7 cm — c'est une réponse exacte, plus précise qu'une valeur décimale approchée</span>
+          </div>
+        </div>
+        <div class="warn-box">
+          <div class="warn-title">Piège classique</div>
+          <div class="warn-body">Ne cherche pas toujours à "finir le calcul" en décimaux. 23/7 est une réponse exacte et parfaitement valide. Une valeur approchée (3,28…) serait moins précise.</div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 — Fraction d'une quantité -->
+      <div class="slide" id="sl-2">
+        <h2>3 — "La moitié de", "le tiers de", "le quart de"…</h2>
+        <p>Prendre <strong>la moitié</strong> d'une quantité, c'est la même chose que la multiplier par <strong>1/2</strong>, donc la <strong>diviser par 2</strong>.</p>
+        <div class="rule-box">
+          <div class="rule-title">Règle générale</div>
+          <div class="rule-list">
+            <div class="rule-item"><div class="rule-num">½</div><div class="rule-txt"><strong>La moitié de x</strong> = x × 1/2 = x ÷ 2 &nbsp;· Exemple : la moitié de 28 = 28 ÷ 2 = <strong>14</strong></div></div>
+            <div class="rule-item"><div class="rule-num" style="font-size:9px;">⅓</div><div class="rule-txt"><strong>Le tiers de x</strong> = x × 1/3 = x ÷ 3 &nbsp;· Exemple : le tiers de 15 = 15 ÷ 3 = <strong>5</strong></div></div>
+            <div class="rule-item"><div class="rule-num" style="font-size:9px;">¼</div><div class="rule-txt"><strong>Le quart de x</strong> = x × 1/4 = x ÷ 4 &nbsp;· Exemple : le quart de 80 = 80 ÷ 4 = <strong>20</strong></div></div>
+          </div>
+        </div>
+        <p>Et pour des fractions comme <strong>3/4 de 20</strong> ? On divise par le dénominateur, puis on multiplie par le numérateur :</p>
+        <div class="reveal-steps">
+          <div class="rev-row">
+            <span class="rev-lbl">Étape 1</span>
+            <span class="rev-math">1/4 de 20 = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'rf1')">Révéler →</button>
+            <span class="rev-ans" id="rf1">20 ÷ 4 = 5</span>
+          </div>
+          <div class="rev-row">
+            <span class="rev-lbl">Étape 2</span>
+            <span class="rev-math">3/4 de 20 = 3 × (1/4 de 20) = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'rf2')">Révéler →</button>
+            <span class="rev-ans" id="rf2">3 × 5 = 15</span>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--text3);margin-top:.5rem;">Petit lien utile : la moitié de x = 50% de x, le quart de x = 25% de x. On y reviendra plus tard.</p>
+        <div class="warn-box">
+          <div class="warn-title">Erreur fréquente</div>
+          <div class="warn-body">Pour "le tiers de 12", certains divisent par le numérateur 1 au lieu du dénominateur 3. Le dénominateur dit toujours en combien de parts on divise.</div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 — Addition même dénominateur -->
+      <div class="slide" id="sl-3">
+        <h2>4 — Addition de fractions de même dénominateur</h2>
+        <p>Si tu as <strong>3 huitièmes</strong> de pizza et tu en reprends <strong>4 huitièmes</strong>, tu as <strong>7 huitièmes</strong>. Les parts restent des huitièmes — leur taille ne change pas.</p>
+        <div class="formula-box"><span style="color:var(--green);">a/b + c/b</span> = <span style="color:var(--green);">(a+c)/b</span></div>
+        <p>Le dénominateur <strong>ne s'additionne pas</strong>. Seuls les numérateurs s'additionnent.</p>
+        <div class="reveal-steps">
+          <div class="rev-row">
+            <span class="rev-lbl">Exemple 1</span>
+            <span class="rev-math">3/5 + 4/5 = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'ra1')">Révéler →</button>
+            <span class="rev-ans" id="ra1">7/5 &nbsp;— résultat supérieur à 1, c'est normal</span>
+          </div>
+          <div class="rev-row">
+            <span class="rev-lbl">Exemple 2</span>
+            <span class="rev-math">7/2 + 3/2 = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'ra2')">Révéler →</button>
+            <span class="rev-ans" id="ra2">10/2 = 5 &nbsp;— 10 ÷ 2 = 5, on peut simplifier en entier</span>
+          </div>
+          <div class="rev-row">
+            <span class="rev-lbl">Exemple 3</span>
+            <span class="rev-math">26/25 + 31/25 + 43/25 = ?</span>
+            <button class="rev-btn" onclick="reveal(this,'ra3')">Révéler →</button>
+            <span class="rev-ans" id="ra3">100/25 = 4 &nbsp;— (26+31+43=100), 100÷25=4</span>
+          </div>
+        </div>
+        <div class="warn-box">
+          <div class="warn-title">L'erreur la plus fréquente en 6ème</div>
+          <div class="warn-body"><strong>3/5 + 4/5 = 7/10 → FAUX.</strong> On n'additionne jamais les dénominateurs. Ils représentent la taille des parts, pas leur nombre. Si les parts sont des cinquièmes, elles restent des cinquièmes après l'addition.</div>
+        </div>
+        <div class="rule-box" style="margin-top:.75rem;">
+          <div class="rule-title">À retenir</div>
+          <div class="rule-list">
+            <div class="rule-item"><div class="rule-num">1</div><div class="rule-txt">Vérifie que les dénominateurs sont identiques</div></div>
+            <div class="rule-item"><div class="rule-num">2</div><div class="rule-txt">Additionne uniquement les numérateurs</div></div>
+            <div class="rule-item"><div class="rule-num">3</div><div class="rule-txt">Recopie le dénominateur tel quel</div></div>
+            <div class="rule-item"><div class="rule-num">4</div><div class="rule-txt">Simplifie si possible (ex : 10/2 = 5)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cours-nav">
+        <button class="btn btn-ghost btn-sm" id="cprev" onclick="coursPrev()" style="visibility:hidden;">← Précédent</button>
+        <span class="cours-count" id="ccount">1 / 4</span>
+        <button class="btn btn-dark btn-sm" id="cnext" onclick="coursNext()">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SEC 2 — EXERCICES ══ -->
+  <div class="section" id="sec-2">
+    <div class="sec-tag tag-e">Exercices guidés</div>
+    <h1 class="sec-h1">À ton tour</h1>
+    <p class="sec-sub">Trois exercices de niveau croissant. Chaque exercice se déverrouille après le précédent.</p>
+
+    <!-- EXO 1 -->
+    <div class="exo-card" id="ex1">
+      <div class="exo-hdr">
+        <div class="exo-num">Exercice 1</div>
+        <div class="badge bg" id="b1">Guidé — Lire une fraction</div>
+      </div>
+      <div class="exo-q">Observe cette barre et réponds aux questions.</div>
+      <div class="exo-hint">La barre est divisée en parts égales. Compte bien.</div>
+      <div class="bar-ex" id="bar-ex1">
+        <div class="bar-ex-cell sel"></div>
+        <div class="bar-ex-cell sel"></div>
+        <div class="bar-ex-cell sel"></div>
+        <div class="bar-ex-cell sel"></div>
+        <div class="bar-ex-cell"></div>
+        <div class="bar-ex-cell"></div>
+        <div class="bar-ex-cell"></div>
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;">4 cases sur 7 sont coloriées en vert.</p>
+      <div class="ans-row">
+        <span class="ans-lbl">Quelle fraction est représentée ?</span>
+        <input class="num-input" id="e1n" type="number" min="0" placeholder="?">
+        <span class="frac-sep">/</span>
+        <input class="num-input" id="e1d" type="number" min="1" placeholder="?">
+        <button class="check-btn" onclick="checkE1()">Vérifier</button>
+      </div>
+      <div class="feedback" id="fb1"></div>
+      <div id="e1-part2" style="display:none;margin-top:1rem;">
+        <div style="height:1px;background:var(--border);margin-bottom:1rem;"></div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:.5rem;">Maintenant, colorie <strong>5 cases sur 8</strong> en cliquant sur les cases :</p>
+        <div class="bar-ex" id="bar-ex1b">
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+          <div class="bar-ex-cell clickable" onclick="toggleCell(this,'bar-ex1b')"></div>
+        </div>
+        <button class="check-btn" style="margin-top:.75rem;" onclick="checkE1b()">Vérifier</button>
+        <div class="feedback" id="fb1b"></div>
+      </div>
+    </div>
+
+    <!-- EXO 2 -->
+    <div class="exo-card locked" id="ex2">
+      <div class="exo-hdr">
+        <div class="exo-num">Exercice 2</div>
+        <div class="badge bs" id="b2">Semi-guidé — Fraction d'une quantité</div>
+      </div>
+      <div class="exo-q">Calcule les quantités suivantes.</div>
+      <div class="exo-hint">Rappel : pour trouver 1/b de x, divise x par b. Pour a/b de x, divise par b puis multiplie par a.</div>
+      <div class="multi-ans">
+        <div class="mini-exo">
+          <div class="mini-label">Question a — guidée</div>
+          <div class="mini-q">Le tiers de 15 = ?</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:.6rem;">Indice : tiers = ÷ 3</div>
+          <div class="ans-row">
+            <input class="num-input" id="e2a" type="number" min="0" placeholder="?">
+            <button class="check-btn" onclick="checkE2a()">OK</button>
+          </div>
+          <div class="feedback" id="fb2a"></div>
+        </div>
+        <div class="mini-exo">
+          <div class="mini-label">Question b — guidée</div>
+          <div class="mini-q">Le quart de 80 = ?</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:.6rem;">Indice : quart = ÷ 4</div>
+          <div class="ans-row">
+            <input class="num-input" id="e2b" type="number" min="0" placeholder="?">
+            <button class="check-btn" onclick="checkE2b()">OK</button>
+          </div>
+          <div class="feedback" id="fb2b"></div>
+        </div>
+      </div>
+      <div id="e2-part2" style="display:none;margin-top:.5rem;">
+        <div style="height:1px;background:var(--border);margin-bottom:1rem;"></div>
+        <div class="mini-exo" style="background:transparent;padding:0;">
+          <div class="mini-label">Question c — à toi</div>
+          <div class="mini-q">Les 3/4 de 20 = ?</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:.6rem;">Commence par trouver 1/4 de 20, puis multiplie par 3.</div>
+          <div class="ans-row">
+            <input class="num-input" id="e2c" type="number" min="0" placeholder="?">
+            <button class="check-btn" onclick="checkE2c()">Vérifier</button>
+          </div>
+          <div class="feedback" id="fb2c"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXO 3 -->
+    <div class="exo-card locked" id="ex3">
+      <div class="exo-hdr">
+        <div class="exo-num">Exercice 3</div>
+        <div class="badge ba" id="b3">Autonome — Addition de fractions</div>
+      </div>
+      <div class="exo-q">Calcule et simplifie si possible.</div>
+      <div class="exo-hint">Rappel : additionne uniquement les numérateurs. Le dénominateur ne change pas. Si le numérateur est un multiple du dénominateur, simplifie en entier.</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:.5rem;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;margin-bottom:.5rem;">3/7 + 2/7 = ?</div>
+          <div class="ans-row">
+            <input class="num-input" id="e3a-n" type="number" placeholder="?">
+            <span class="frac-sep">/</span>
+            <input class="num-input" id="e3a-d" type="number" placeholder="?">
+            <button class="check-btn" onclick="checkE3a()">OK</button>
+          </div>
+          <div class="feedback" id="fb3a"></div>
+        </div>
+        <div id="e3-q2" style="display:none;">
+          <div style="height:1px;background:var(--border);margin-bottom:.9rem;"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;margin-bottom:.5rem;">5/4 + 3/4 = ? <span style="font-size:12px;font-weight:400;color:var(--text3);font-family:'Sora',sans-serif;">(simplifie ta réponse)</span></div>
+          <div class="ans-row">
+            <input class="num-input" id="e3b-n" type="number" placeholder="?">
+            <span class="frac-sep">/</span>
+            <input class="num-input" id="e3b-d" type="number" placeholder="? ou entier">
+            <button class="check-btn" onclick="checkE3b()">OK</button>
+          </div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px;">Si le résultat est un entier, écris cet entier en numérateur et 1 en dénominateur.</div>
+          <div class="feedback" id="fb3b"></div>
+        </div>
+        <div id="e3-q3" style="display:none;">
+          <div style="height:1px;background:var(--border);margin-bottom:.9rem;"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;margin-bottom:.5rem;">7/3 + 2/3 + 1/3 = ? <span style="font-size:12px;font-weight:400;color:var(--text3);font-family:'Sora',sans-serif;">(simplifie ta réponse)</span></div>
+          <div class="ans-row">
+            <input class="num-input" id="e3c-n" type="number" placeholder="?">
+            <span class="frac-sep">/</span>
+            <input class="num-input" id="e3c-d" type="number" placeholder="?">
+            <button class="check-btn" onclick="checkE3c()">Vérifier</button>
+          </div>
+          <div class="feedback" id="fb3c"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exo-cta" style="display:none;text-align:right;margin-top:.5rem;">
+      <button class="btn btn-green" onclick="goTo(3)">Passer au quiz de validation &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SEC 3 — QUIZ ══ -->
+  <div class="section" id="sec-3">
+    <div class="sec-tag tag-q">Quiz de validation</div>
+    <h1 class="sec-h1">Quiz final</h1>
+    <div class="quiz-meta-row">
+      <div style="font-size:13px;color:var(--text2);">5 questions tirées aléatoirement dans une banque de 20</div>
+      <div class="quiz-target">Objectif : 4/5 (80%) pour valider</div>
+    </div>
+    <div id="quiz-body"></div>
+    <div id="quiz-result" style="display:none;"></div>
+  </div>
+
+</main>
+</div>
+
+<script>
+/* ── STATE ── */
+var cur=0, cSlide=0, totalSlides=4, qAttempts=0, qScore=0, qAnswered=0;
+var visited=[true,false,false,false];
+var trans=false;
+var e1Done=false, e1bDone=false, e2aDone=false, e2bDone=false, e2cDone=false;
+var e3aDone=false, e3bDone=false;
+
+/* ── NAV ── */
+function tryNav(n){if(visited[n])goTo(n);}
+function goTo(n){
+  if(trans||cur===n)return; trans=true;
+  var old=document.getElementById('sec-'+cur);
+  old.classList.remove('visible','entering'); old.classList.add('leaving');
+  var nv=document.getElementById('nav-'+cur);
+  nv.classList.remove('active');
+  if(cur<n){nv.classList.add('done');document.getElementById('nc-'+cur).textContent='✓';}
+  setTimeout(function(){
+    old.classList.remove('leaving'); old.style.display='none';
+    cur=n; visited[n]=true;
+    var nw=document.getElementById('sec-'+n);
+    nw.style.display='block'; nw.classList.add('entering');
+    document.getElementById('nav-'+n).classList.add('active');
+    setXP([5,30,62,80][n]);
+    if(n===3) loadQuiz();
+    setTimeout(function(){nw.classList.remove('entering');nw.classList.add('visible');trans=false;},440);
+  },270);
+}
+function setXP(v){
+  document.getElementById('xp-fill').style.width=v+'%';
+  document.getElementById('xp-pct').textContent=v+' %';
+}
+
+/* ── COURS ── */
+function coursNext(){
+  if(cSlide<totalSlides-1){
+    animSlide(cSlide,cSlide+1);
+    cSlide++;
+    updatePips();
+    document.getElementById('ccount').textContent=(cSlide+1)+' / '+totalSlides;
+    document.getElementById('cprev').style.visibility='visible';
+    if(cSlide===totalSlides-1){
+      var nb=document.getElementById('cnext');
+      nb.textContent='Vers les exercices →';
+      nb.className='btn btn-green btn-sm';
+      nb.onclick=function(){visited[2]=true;goTo(2);};
+    }
+  }
+}
+function coursPrev(){
+  if(cSlide>0){
+    animSlide(cSlide,cSlide-1);
+    cSlide--;
+    updatePips();
+    document.getElementById('ccount').textContent=(cSlide+1)+' / '+totalSlides;
+    var nb=document.getElementById('cnext');
+    nb.textContent='Suivant →'; nb.className='btn btn-dark btn-sm'; nb.onclick=coursNext;
+    if(cSlide===0) document.getElementById('cprev').style.visibility='hidden';
+  }
+}
+function animSlide(from,to){
+  var sf=document.getElementById('sl-'+from);
+  var st=document.getElementById('sl-'+to);
+  sf.classList.remove('visible'); sf.classList.add('leaving');
+  setTimeout(function(){
+    sf.classList.remove('leaving'); sf.style.display='none';
+    st.style.display='block'; st.classList.add('entering');
+    setTimeout(function(){st.classList.remove('entering');st.classList.add('visible');},400);
+  },210);
+}
+function updatePips(){
+  for(var i=0;i<totalSlides;i++){
+    var p=document.getElementById('pip-'+i);
+    p.className='pip'+(i<cSlide?' done':i===cSlide?' active':'');
+  }
+}
+function reveal(btn,id){
+  btn.style.display='none';
+  var el=document.getElementById(id);
+  el.style.display='inline-flex';
+}
+
+/* ── BAR TOGGLE ── */
+function toggleCell(el){el.classList.toggle('sel');}
+
+/* ── FEEDBACK ── */
+function showFb(id,ok,msg){
+  var el=document.getElementById(id);
+  el.className='feedback '+(ok?'ok':'err');
+  el.textContent=msg;
+}
+function unlock(id){
+  var el=document.getElementById(id);
+  el.classList.remove('locked');
+  el.classList.add('unlocking');
+  setTimeout(function(){el.classList.remove('unlocking');},600);
+}
+function markDone(cardId,badgeId,label){
+  document.getElementById(cardId).classList.add('done');
+  var b=document.getElementById(badgeId);
+  b.textContent='✓ '+label; b.className='badge bd';
+}
+
+/* ── EXO 1 ── */
+function checkE1(){
+  var n=parseInt(document.getElementById('e1n').value);
+  var d=parseInt(document.getElementById('e1d').value);
+  if(n===4&&d===7){
+    showFb('fb1',true,'✓ Exact ! 4 cases coloriées sur 7 au total = 4/7. Le numérateur (4) = cases prises, le dénominateur (7) = total des parts.');
+    e1Done=true;
+    setTimeout(function(){document.getElementById('e1-part2').style.display='block';},400);
+  } else if(n===7&&d===4){
+    showFb('fb1',false,'Tu as inversé numérateur et dénominateur. Le numérateur (en haut) = cases coloriées = 4. Le dénominateur (en bas) = total de cases = 7. Donc 4/7.');
+  } else if(d===7&&n!==4){
+    showFb('fb1',false,'Le dénominateur (7) est correct — c\'est bien le total de cases. Mais combien de cases sont coloriées en vert ?');
+  } else if(n===4&&d!==7){
+    showFb('fb1',false,'Le numérateur (4) est correct — il y a bien 4 cases coloriées. Mais combien de cases y a-t-il au total dans la barre ?');
+  } else {
+    showFb('fb1',false,'Compte les cases coloriées (en vert) → c\'est le numérateur (en haut). Compte toutes les cases → c\'est le dénominateur (en bas).');
+  }
+}
+function checkE1b(){
+  var bar=document.getElementById('bar-ex1b');
+  var cells=bar.querySelectorAll('.bar-ex-cell');
+  var count=0;
+  cells.forEach(function(c){if(c.classList.contains('sel'))count++;});
+  if(count===5){
+    showFb('fb1b',true,'✓ Parfait ! Tu as bien colorié 5 cases sur 8, ce qui représente la fraction 5/8.');
+    markDone('ex1','b1','Lire une fraction');
+    unlock('ex2');
+    setXP(55);
+  } else if(count<5){
+    showFb('fb1b',false,'Tu as colorié '+count+' case(s). Il faut en colorier exactement 5 pour représenter 5/8.');
+  } else {
+    showFb('fb1b',false,'Tu as colorié '+count+' cases. Il faut en colorier exactement 5 pour représenter 5/8. Clique sur les cases en trop pour les déselectionner.');
+  }
+}
+
+/* ── EXO 2 ── */
+function checkE2a(){
+  var v=parseInt(document.getElementById('e2a').value);
+  if(v===5){
+    showFb('fb2a',true,'✓ Exact ! Le tiers de 15 = 15 ÷ 3 = 5.');
+    e2aDone=true;
+    if(e2bDone) showPart2();
+  } else if(v===45){
+    showFb('fb2a',false,'Tu as multiplié par 3 au lieu de diviser. Le tiers = diviser par 3 : 15 ÷ 3 = ?');
+  } else if(v===3){
+    showFb('fb2a',false,'Tu as répondu le dénominateur lui-même. Le tiers de 15, c\'est 15 divisé par 3 : 15 ÷ 3 = ?');
+  } else {
+    showFb('fb2a',false,'Le tiers = ÷ 3. Calcule 15 ÷ 3.');
+  }
+}
+function checkE2b(){
+  var v=parseInt(document.getElementById('e2b').value);
+  if(v===20){
+    showFb('fb2b',true,'✓ Exact ! Le quart de 80 = 80 ÷ 4 = 20.');
+    e2bDone=true;
+    if(e2aDone) showPart2();
+  } else if(v===320){
+    showFb('fb2b',false,'Tu as multiplié par 4 au lieu de diviser. Le quart = diviser par 4 : 80 ÷ 4 = ?');
+  } else if(v===4){
+    showFb('fb2b',false,'Tu as répondu le dénominateur. Le quart de 80 = 80 ÷ 4 = ?');
+  } else {
+    showFb('fb2b',false,'Le quart = ÷ 4. Calcule 80 ÷ 4.');
+  }
+}
+function showPart2(){
+  setTimeout(function(){document.getElementById('e2-part2').style.display='block';},350);
+}
+function checkE2c(){
+  var v=parseInt(document.getElementById('e2c').value);
+  if(v===15){
+    showFb('fb2c',true,'✓ Parfait ! 1/4 de 20 = 5, puis 3 × 5 = 15. Les 3/4 de 20 valent bien 15.');
+    markDone('ex2','b2','Fraction d\'une quantité');
+    unlock('ex3');
+    setXP(74);
+  } else if(v===5){
+    showFb('fb2c',false,'Tu as trouvé 1/4 de 20 (= 5), mais l\'exercice demande les 3/4. Il faut multiplier ce résultat par 3 : 5 × 3 = ?');
+  } else if(v===60){
+    showFb('fb2c',false,'Tu as peut-être multiplié 20 par 3 directement. La bonne méthode : 1/4 de 20 = 5, puis 3 × 5 = ?');
+  } else {
+    showFb('fb2c',false,'Étape 1 : calcule 1/4 de 20 (= 20 ÷ 4). Étape 2 : multiplie ce résultat par 3.');
+  }
+}
+
+/* ── EXO 3 ── */
+function checkE3a(){
+  var n=parseInt(document.getElementById('e3a-n').value);
+  var d=parseInt(document.getElementById('e3a-d').value);
+  if(n===5&&d===7){
+    showFb('fb3a',true,'✓ Exact ! 3/7 + 2/7 = (3+2)/7 = 5/7. Les dénominateurs sont identiques, on additionne les numérateurs.');
+    e3aDone=true;
+    setTimeout(function(){document.getElementById('e3-q2').style.display='block';},350);
+  } else if(n===5&&d===14){
+    showFb('fb3a',false,'Tu as additionné les dénominateurs (7+7=14). C\'est l\'erreur classique ! Les parts restent des septièmes. La réponse est 5/7.');
+  } else if(d===7&&n!==5){
+    showFb('fb3a',false,'Bon dénominateur (7) ! Maintenant les numérateurs : 3 + 2 = ?');
+  } else {
+    showFb('fb3a',false,'Les deux fractions ont le même dénominateur (7). Additionne uniquement les numérateurs : 3 + 2 = ?. Le 7 reste intact.');
+  }
+}
+function checkE3b(){
+  var n=parseInt(document.getElementById('e3b-n').value);
+  var d=parseInt(document.getElementById('e3b-d').value);
+  var ok=(n===8&&d===4)||(n===2&&d===1);
+  if(ok){
+    showFb('fb3b',true,'✓ Bravo ! 5/4 + 3/4 = 8/4 = 2. Le numérateur (8) est un multiple du dénominateur (4) : 8 ÷ 4 = 2. On simplifie en entier.');
+    e3bDone=true;
+    setTimeout(function(){document.getElementById('e3-q3').style.display='block';},350);
+  } else if(n===8&&d===8){
+    showFb('fb3b',false,'Tu as additionné les dénominateurs (4+4=8). Les parts restent des quarts. C\'est 8/4, qui se simplifie en 2.');
+  } else if(n===8&&d===4){
+    showFb('fb3b',true,'✓ 8/4 est correct ! Et 8/4 = 2, tu peux simplifier. Les deux réponses sont acceptées.');
+    e3bDone=true;
+    setTimeout(function(){document.getElementById('e3-q3').style.display='block';},350);
+  } else if(d===4&&n!==8){
+    showFb('fb3b',false,'Bon dénominateur (4). Maintenant additionne les numérateurs : 5 + 3 = ?');
+  } else {
+    showFb('fb3b',false,'Les dénominateurs sont identiques (4). Additionne les numérateurs : 5 + 3 = ?. Ensuite vérifie si tu peux simplifier.');
+  }
+}
+function checkE3c(){
+  var n=parseInt(document.getElementById('e3c-n').value);
+  var d=parseInt(document.getElementById('e3c-d').value);
+  var ok=(n===10&&d===3)||(n===10&&d===3);
+  var okEntier=(n===10&&d===3)||(n===3&&d===1);
+  if(n===10&&d===3){
+    showFb('fb3c',true,'✓ Excellent ! 7/3 + 2/3 + 1/3 = (7+2+1)/3 = 10/3. Cette fraction ne se simplifie pas (10 n\'est pas un multiple de 3). Fiche maîtrisée !');
+    markDone('ex3','b3','Addition de fractions');
+    document.getElementById('exo-cta').style.display='block';
+    visited[3]=true;
+    setXP(88);
+  } else if(n===10&&d===9){
+    showFb('fb3c',false,'Tu as additionné les dénominateurs trois fois (3+3+3=9). Le dénominateur reste 3 quel que soit le nombre de fractions additionnées. Réponse : 10/3.');
+  } else if(d===3&&n!==10){
+    showFb('fb3c',false,'Bon dénominateur (3) ! Additionne tous les numérateurs : 7 + 2 + 1 = ?');
+  } else {
+    showFb('fb3c',false,'Additionne les trois numérateurs : 7 + 2 + 1 = ? Le dénominateur reste 3.');
+  }
+}
+
+/* ── QUIZ ── */
+var bank=[
+  // Catégorie A — Lire une fraction
+  {q:"Une barre est divisée en 6 parts égales. 4 sont coloriées. Quelle fraction est représentée ?", opts:["4/6","6/4","2/6","4/5"], ans:0, cat:"A"},
+  {q:"Une pizza est coupée en 8 parts égales. Pierre en mange 3. Quelle fraction a-t-il mangée ?", opts:["3/8","8/3","5/8","3/5"], ans:0, cat:"A"},
+  {q:"Dans la fraction 5/9, que représente le 9 ?", opts:["Le nombre de parts prises","Le nombre total de parts égales","Le résultat de la division","Le nombre restant"], ans:1, cat:"A"},
+  {q:"Dans la fraction 7/12, quel est le numérateur ?", opts:["12","7","5","19"], ans:1, cat:"A"},
+  // Catégorie B — Fraction = quotient
+  {q:"2/7 × 7 = ?", opts:["2","14","1","7/2"], ans:0, cat:"B"},
+  {q:"31/51 × 51 = ?", opts:["51","1","31","82"], ans:2, cat:"B"},
+  {q:"5/3 × 3 = ?", opts:["15","3","5/9","5"], ans:3, cat:"B"},
+  {q:"Un rectangle a une longueur de 5 cm et une aire de 13 cm². Quelle est sa largeur exacte ?", opts:["8 cm","13/5 cm","5/13 cm","2,6 cm"], ans:1, cat:"B"},
+  // Catégorie C — Fraction d'une quantité
+  {q:"Le quart de 24 vaut :", opts:["6","8","4","12"], ans:0, cat:"C"},
+  {q:"La moitié de 34 vaut :", opts:["68","34","17","7"], ans:2, cat:"C"},
+  {q:"Le tiers de 18 vaut :", opts:["54","9","3","6"], ans:3, cat:"C"},
+  {q:"Les 3/4 de 20 valent :", opts:["5","15","60","80"], ans:1, cat:"C"},
+  // Catégorie D — Addition même dénominateur, résultat < 1
+  {q:"3/8 + 2/8 = ?", opts:["5/8","5/16","1/4","6/8"], ans:0, cat:"D"},
+  {q:"2/7 + 3/7 = ?", opts:["5/14","1/7","5/7","6/7"], ans:2, cat:"D"},
+  {q:"4/9 + 3/9 = ?", opts:["7/18","7/81","7/9","1/9"], ans:2, cat:"D"},
+  {q:"1/5 + 2/5 = ?", opts:["3/10","2/25","1/2","3/5"], ans:3, cat:"D"},
+  // Catégorie E — Addition même dénominateur, résultat ≥ 1
+  {q:"5/3 + 1/3 = ?", opts:["6/6","2","6/3","2/3"], ans:1, cat:"E"},
+  {q:"7/2 + 3/2 = ?", opts:["10/4","5","10/2","10"], ans:1, cat:"E"},
+  {q:"3/4 + 5/4 = ?", opts:["8/8","8/4","1","2"], ans:3, cat:"E"},
+  {q:"26/25 + 31/25 + 43/25 = ?", opts:["100/75","4","100/25","5"], ans:1, cat:"E"},
+];
+
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+
+function loadQuiz(){
+  qScore=0; qAnswered=0;
+  // Sélection : 1 de chaque catégorie + 1 aléatoire parmi les 5
+  var cats=['A','B','C','D','E'];
+  var selected=[];
+  cats.forEach(function(c){
+    var pool=bank.filter(function(q){return q.cat===c;});
+    selected.push(shuffle(pool)[0]);
+  });
+  selected=shuffle(selected);
+  var html='';
+  selected.forEach(function(q,i){
+    html+='<div class="quiz-q" id="qq'+i+'" style="animation-delay:'+(i*.07)+'s">';
+    html+='<div class="quiz-qn">Question '+(i+1)+' sur 5</div>';
+    html+='<div class="quiz-stmt">'+q.q+'</div>';
+    html+='<div class="choices">';
+    q.opts.forEach(function(o,j){
+      html+='<button class="choice" onclick="ansQ('+i+','+j+','+q.ans+',this)">'+o+'</button>';
+    });
+    html+='</div><div class="q-fb" id="qf'+i+'"></div></div>';
+  });
+  html+='<div class="quiz-submit" id="qsubmit" style="display:none;"><button class="btn btn-green" onclick="showResult()">Voir mon résultat →</button></div>';
+  document.getElementById('quiz-body').innerHTML=html;
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('quiz-body').style.display='block';
+}
+
+function ansQ(qi,chosen,correct,btn){
+  var block=document.getElementById('qq'+qi);
+  block.querySelectorAll('.choice').forEach(function(b){b.classList.add('disabled');});
+  if(chosen===correct){
+    btn.classList.add('correct'); qScore++;
+    var fb=document.getElementById('qf'+qi);
+    fb.className='q-fb ok'; fb.textContent='✓ Bonne réponse.';
+  } else {
+    btn.classList.add('wrong');
+    block.querySelectorAll('.choice')[correct].classList.add('correct');
+    var fb=document.getElementById('qf'+qi);
+    fb.className='q-fb err';
+    fb.textContent='La bonne réponse était : '+block.querySelectorAll('.choice')[correct].textContent;
+  }
+  qAnswered++;
+  if(qAnswered===5) document.getElementById('qsubmit').style.display='block';
+}
+
+function showResult(){
+  qAttempts++;
+  var dot=document.getElementById('ad-'+(qAttempts-1));
+  if(dot) dot.classList.add('used');
+  var passed=qScore>=4;
+  if(passed){launchConfetti();setXP(100);}
+  var html='<div class="result-card">';
+  html+='<div class="score-ring '+(passed?'ring-ok':'ring-fail')+'">'+qScore+'/5</div>';
+  if(passed){
+    html+='<div class="res-title">Objectif atteint !</div>';
+    html+='<div class="res-sub">Tu maîtrises les fractions niveau 6ème. Lire, exprimer, calculer des fractions d\'une quantité, et additionner des fractions de même dénominateur — tout est validé.</div>';
+    html+='<div class="res-badge rb-ok">Fiche 1/21 complétée ✓</div>';
+  } else if(qAttempts<3){
+    html+='<div class="res-title">Pas encore...</div>';
+    html+='<div class="res-sub">Il te faut 4/5 pour valider. Il te reste <strong>'+(3-qAttempts)+' tentative(s)</strong>. Repère les questions ratées, relis le cours correspondant, et réessaie.</div>';
+    html+='<div class="btn-row"><button class="btn btn-ghost" onclick="tryNav(1)">Revoir le cours</button><button class="btn btn-green" onclick="retryQuiz()">Nouvelle tentative →</button></div>';
+  } else {
+    html+='<div class="res-title">3 tentatives épuisées</div>';
+    html+='<div class="res-sub">Ton professeur va prendre un moment avec toi pour retravailler cette notion ensemble.</div>';
+    html+='<div class="res-badge rb-fail">Alerte envoyée au professeur</div>';
+    html+='<button class="btn btn-ghost" onclick="tryNav(1)">Revoir le cours en attendant</button>';
+    setXP(90);
+  }
+  html+='</div>';
+  document.getElementById('quiz-body').style.display='none';
+  document.getElementById('quiz-result').style.display='block';
+  document.getElementById('quiz-result').innerHTML=html;
+}
+
+function retryQuiz(){
+  document.getElementById('quiz-result').style.display='none';
+  loadQuiz();
+}
+
+/* ── CONFETTI ── */
+function launchConfetti(){
+  var cv=document.getElementById('confetti-canvas');
+  var ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  var pieces=[];
+  var colors=['#1A7A5E','#A8DCC8','#1A4FA0','#B8610A','#F7F6F2'];
+  for(var i=0;i<80;i++){
+    pieces.push({x:Math.random()*cv.width,y:-10-Math.random()*cv.height*.3,
+      w:5+Math.random()*7,h:9+Math.random()*7,r:Math.random()*Math.PI*2,
+      vx:(Math.random()-.5)*2.5,vy:1.8+Math.random()*3.5,vr:(Math.random()-.5)*.13,
+      color:colors[Math.floor(Math.random()*colors.length)],opacity:1});
+  }
+  var start=null;
+  function frame(ts){
+    if(!start)start=ts; var el=ts-start;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var alive=false;
+    pieces.forEach(function(p){
+      if(p.y>cv.height+20)return; alive=true;
+      p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+      p.opacity=Math.max(0,1-(el-1800)/1000);
+      ctx.save(); ctx.globalAlpha=p.opacity;
+      ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    if(alive&&el<3000) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+setXP(5);
+</script>
+</body>
+</html>
